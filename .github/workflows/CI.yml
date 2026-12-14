@@ -45,7 +45,7 @@ jobs:
     - name: Update example
       if: ${{ matrix.integration-deps == '' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
       env:
-        GIT_USER_NAME: ${{secrets.BPMN_IO_USER_NAME}}
-        GIT_USER_EMAIL: ${{secrets.BPMN_IO_EMAIL}}
+        GIT_USER_NAME: github-actions[bot]
+        GIT_USER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
       run: tasks/update-example
